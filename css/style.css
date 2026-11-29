@@ -340,10 +340,11 @@ button {
 .hero__line {
   display:block;
   white-space:nowrap;
+  transform-origin:left 80%;
 }
 
 /* lo del medio de la palabra, que es lo que cambia */
-.hero__line > span { position:relative; }
+.hero__line > span { position:relative; cursor:pointer; }
 .hero__roll {
   display:inline-block;
   position:relative;
@@ -1219,3 +1220,10 @@ button {
 
 .hero__now.nolink { cursor:default; }
 .hero__now.nolink:hover .hero__now-title { color:inherit; }
+
+/* clic en el titulo: queda el reel solo */
+.hero__content, .hero__cue, .hero__overlay { transition:opacity 0.45s ease; }
+.nav { transition:border-color 0.3s ease,background 0.3s ease,opacity 0.45s ease; }
+.hero.clean .hero__content, .hero.clean .hero__cue, .hero.clean .hero__overlay { opacity:0; pointer-events:none; }
+body.hero-clean .nav { opacity:0; pointer-events:none; }
+.hero.clean { cursor:pointer; }

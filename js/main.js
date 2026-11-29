@@ -3,7 +3,7 @@ const WA_NUMBER = "5493425973885";
 // El titulo del hero es una sola palabra: "re" queda fijo y cambia el resto (resuelven,
 // revuelven, redoblan...). Aca va lo que sigue despues de "re". Para sumar o sacar palabras
 // se toca solo esta lista; la primera es la de la marca.
-const HERO_TAILS = ["suelven", "vuelven", "doblan", "velan", "crean", "montan", "inventan", "nuevan", "escriben", "encuadran", "tocan", "viven", "latan", "gistran"];
+const HERO_TAILS = ["suelven", "vuelven", "velan", "crean", "montan", "inventan", "nuevan", "escriben", "encuadran", "tocan", "viven", "latan", "gistran"];
 const HERO_TITLE = '<span class="hero__line"><span>re<span class="hero__roll" aria-hidden="true"><span class="hero__tail">suelven</span></span></span></span>';
 const I18N = {
   en: {
@@ -375,14 +375,16 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   const now = document.getElementById("heroNow");
   const nowTitle = document.getElementById("heroNowTitle");
   if (!video || !cue) return;
-  const END = 47.417;
+  const END = 68.417;
   // [segundo en que arranca el plano, pieza]; "" es un plano que no esta en la galeria y no
   // muestra nombre; "=Nombre" es un trabajo que no esta en la galeria pero si se nombra
   const SHOTS = [
-    [0.0, ""], [2.417, "villamoises"], [4.25, "video09"], [6.75, "=Stranded"], [9.167, "video17"], [12.0, "coolerkid-portfolio"],
-    [13.625, "=DOBLEVÉ"], [16.875, "=DOBLEVÉ"], [18.083, "video10"], [19.875, "kodex1"], [21.708, "video19"], [22.917, "prologue"],
-    [24.75, "prologue"], [26.75, "=Stranded"], [30.167, "coolerkid-portfolio"], [31.375, "coolerkid-portfolio"], [33.0, "drive.google"], [34.708, "drive.google"],
-    [36.417, "drive.google"], [39.417, ""], [41.417, "villamoises"], [43.417, "prologue"], [45.417, "villamoises"],
+    [0.0, "prologue"], [2.417, "prologue"], [3.917, "prologue"], [4.75, "prologue"], [5.25, "prologue"], [8.667, "prologue"],
+    [10.667, "prologue"], [12.875, "prologue"], [13.625, "prologue"], [15.083, "prologue"], [16.542, "=DOBLEVÉ"], [18.75, "=DOBLEVÉ"],
+    [22.0, "=DOBLEVÉ"], [23.208, "drive.google"], [24.917, "drive.google"], [26.625, "drive.google"], [29.625, "video17"], [32.458, "=Stranded"],
+    [34.875, "=Stranded"], [38.083, "=Stranded"], [40.083, "=Stranded"], [42.083, "=Stranded"], [44.083, "=Stranded"], [45.792, "villamoises"],
+    [47.625, "villamoises"], [49.625, "villamoises"], [51.625, "coolerkid-portfolio"], [53.25, "coolerkid-portfolio"], [54.458, "coolerkid-portfolio"], [56.083, "kodex1"],
+    [57.917, "fuerzas-extranas"], [60.917, "video19"], [62.125, "video10"], [63.917, "video09"], [66.417, ""],
   ];
   const cardOf = (key) => key && key[0] !== "=" ? [...grid.querySelectorAll(".work")].find((c) => c.dataset.src.includes(key)) : null;
   const shots = SHOTS.map(([start, key], i) => {
@@ -491,7 +493,7 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
     const font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
     c2.font = font;
     if ("letterSpacing" in c2) c2.letterSpacing = cs.letterSpacing;
-    const w = Math.ceil(c2.measureText(text).width + fs * 0.55), h = Math.ceil(rr.height + up * 2);
+    const w = Math.ceil(c2.measureText(text).width + fs * 0.75), h = Math.ceil(rr.height + up * 2);
     img.width = Math.max(1, w * k);
     img.height = Math.max(1, h * k);
     c2.scale(k, k);
@@ -516,6 +518,9 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   let tear = null;
   // frente de generacion: lo que queda a la derecha de front.x todavia no se genero y va grueso
   let front = null;
+  // tamano de cuadrado de lo que todavia no se asento (0 fino); el logo del titulo usa mas grueso
+  let settleLvl = 0;
+  let band = null;
   function render(A, B, p, mode, seed, tick, force, tint = 0, tgt = null) {
     const cv = tgt ? tgt.canvas : canvas, cx = tgt ? tgt.ctx : ctx;
     const W = Math.max(A.w, B.w), H = Math.max(A.h, B.h), fs = B.fs, k = dprNow();
@@ -534,7 +539,9 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
       const settle = force === -1;
       // falla: una franja de la palabra sale corrida de costado
       const dx = tear && my === tear.row ? tear.dx : 0;
-      const ph = settle ? (p > delay(mode, mx, my, cols, rows, seed) * 0.85 ? 1 : 0.5)
+      // franja que recorre una palabra ya formada y la vuelve cuadrados a su paso
+      const inBand = band && settle && Math.abs(mx * M + M / 2 - band.x) < band.w && (band.rows == null || band.rows.includes(my));
+      const ph = settle ? (p > delay(mode, mx, my, cols, rows, seed) * 0.85 && !inBand ? 1 : 0.5)
         : force != null ? 0.5 : Math.min(1, Math.max(0, (p - delay(mode, mx, my, cols, rows, seed) * 0.5) / 0.5));
       const S = force == null && ph < 0.5 ? A : B;
       const x0 = mx * M, y0 = my * M;
@@ -544,7 +551,7 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
         continue;
       }
       // en el medio del cambio los cuadrados son los mas grandes
-      let lvl = settle ? 0 : force != null ? force : Math.min(3, Math.floor((1 - Math.abs(ph * 2 - 1)) * 4));
+      let lvl = settle ? (inBand ? band.lvl : settleLvl) : force != null ? force : Math.min(3, Math.floor((1 - Math.abs(ph * 2 - 1)) * 4));
       if (front && !settle && force != null && x0 >= front.x) lvl = front.lvl;
       const c = M / (8 >> lvl);
       const gap = Math.max(1, c * 0.14);
@@ -693,6 +700,125 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   if (heroEl && "IntersectionObserver" in window) {
     new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; }).observe(heroEl);
   }
+  // Al pasar el mouse por el titulo, frena y queda como el logo: "resuelve" en letra blanca y
+  // la n a medio formar, en cuadrados azules y blancos que avanzan y retroceden sin terminarla
+  // nunca. Queda asi mientras el mouse este encima. Un clic limpia la pantalla: se van el
+  // texto, los botones, la barra y el oscurecido, y queda el reel solo; otro clic, Escape,
+  // el scroll o mover bastante el mouse lo traen de vuelta. En tactil el primer toque frena
+  // el titulo un par de segundos y el segundo limpia.
+  let hover = false, tapUntil = 0, held = false;
+  const inWord = (el) => !!(el && el.closest && el.closest(".hero__line > span"));
+  document.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse" && inWord(e.target)) hover = true; });
+  document.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && inWord(e.target) && !inWord(e.relatedTarget)) hover = false; });
+  const wantHold = () => hover || performance.now() < tapUntil;
+  let cleanAt = null;
+  function setClean(on, e) {
+    if (!heroEl) return;
+    heroEl.classList.toggle("clean", on);
+    document.body.classList.toggle("hero-clean", on);
+    cleanAt = on ? { x: e?.clientX ?? 0, y: e?.clientY ?? 0, t: performance.now() } : null;
+    if (on) { hover = false; tapUntil = 0; }
+  }
+  document.addEventListener("click", (e) => {
+    if (cleanAt) { setClean(false); return; }
+    if (!inWord(e.target)) return;
+    if (held) setClean(true, e);
+    else tapUntil = performance.now() + 2600;
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && cleanAt) setClean(false); });
+  addEventListener("scroll", () => { if (cleanAt && scrollY > 40) setClean(false); }, { passive: true });
+  document.addEventListener("pointermove", (e) => {
+    if (!cleanAt || e.pointerType !== "mouse" || performance.now() - cleanAt.t < 500) return;
+    if (Math.hypot(e.clientX - cleanAt.x, e.clientY - cleanAt.y) > 140) setClean(false);
+  });
+  const LAND = [30, 44, 66, 100];
+  // frena en pocas vueltas, sin destellos ni golpes, y pasa a "resuelven" armandose desde el "re"
+  async function land(roll, tail) {
+    let prev = "";
+    for (let i = 0; i < LAND.length && canvas.isConnected; i++) {
+      let w;
+      do { w = HERO_TAILS[1 + Math.floor(Math.random() * (HERO_TAILS.length - 1))]; } while (w === prev);
+      prev = w;
+      const S = sample(roll, tail, w);
+      render(S, S, 0.5, 0, Math.random() * 1000, i, i < 2 ? 1 : 0, 0.3 - i * 0.05);
+      await wait(LAND[i]);
+    }
+  }
+  // "resuelve" nitido y la n del logo, con las medidas exactas del logo llevadas al tamano del
+  // titulo: siete cuadrados de 6 con paso de 8 en una grilla de 4 x 3, apoyados en la linea de
+  // base, separados de la "e" lo mismo que en el logo, y los dos cuadraditos sueltos a la derecha.
+  // Juega con esos pixeles: los cuadrados entran de a uno y el ultimo (abajo a la derecha) es
+  // uno de los sueltos, que viaja hasta su lugar, completa la n un momento y se vuelve a ir.
+  const LOGO_CELLS = [[0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [3, 1]];   // el septimo es [3, 2]
+  let logoGap = null;   // hueco entre la "e" y la n en el logo, en unidades del logo (letra de 40)
+  async function logoHold(roll, tail) {
+    const word = HERO_TAILS[0], S = sample(roll, tail, word);
+    const nx = Math.round(widthOf(tail, word.slice(0, -1)) - S.fx);
+    if (logoGap == null) {
+      const cs = getComputedStyle(tail);
+      ctx.save();
+      ctx.font = `700 40px ${cs.fontFamily}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "-1.3px";
+      logoGap = 156 - ctx.measureText("resuelve").actualBoundingBoxRight;
+      ctx.restore();
+    }
+    // donde termina la tinta de la "e" y donde apoya la n real
+    let eR = 0, y1 = 0;
+    for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) {
+      if (alpha(S, x, y) > 127) { if (x < nx && x > eR) eR = x; if (x >= nx && y > y1) y1 = y; }
+    }
+    const u = S.fs / 40, X = eR + 1 + logoGap * u, Y = y1 + 1 - 22 * u;
+    const M0 = Math.max(16, Math.round(S.fs / 4 / 8) * 8);
+    const cols = Math.ceil(S.w / M0);
+    const pEnd = 0.85 * (nx / S.w) * cols / Math.max(1, cols - 1);
+    const seed = Math.random() * 1000, t0 = performance.now();
+    const box = (x, y, size, a) => { ctx.globalAlpha = a; ctx.fillRect(X + x * u, Y + y * u, size * u, size * u); };
+    const ease = (v) => v * v * (3 - 2 * v);
+    let tick = 0;
+    while (wantHold() && !cleanAt && canvas.isConnected) {
+      const t = performance.now() - t0;
+      if (t < 300) {
+        // "resuelve" no entra barriendo: aparece toda junta en cuadrados gruesos, se afina, y
+        // cada celda se vuelve letra por su cuenta, en desorden, como una imagen que se decodifica
+        settleLvl = t < 90 ? 2 : t < 190 ? 1 : 0;
+        render(S, S, 0.9 * (t / 300), 0, seed, Math.floor(t / 45), -1, 0.5 * (1 - t / 300));
+        settleLvl = 0;
+        ctx.clearRect(nx, 0, S.w - nx, S.h);
+        await frame();
+        continue;
+      }
+      const v = t - 300;
+      // "resuelve" no queda muerta: sigue con el lenguaje de los cuadrados, de otra manera.
+      // Cada tanto, una celda o una fila de alguna letra se desarma en cuadrados y se vuelve a
+      // decodificar en el lugar, en puntos sorteados; nunca es un barrido.
+      const slot = Math.floor(v / 430), sp = (v % 430) / 430, q = Math.floor(v / 70);
+      if (sp < 0.7 && rnd(slot, 7, 1, 9) < 0.6) {
+        const whole = rnd(slot, 3, 3, 3) < 0.35;
+        band = { x: nx * rnd(slot, 2, 8, 3), w: M0 * (whole ? 0.6 : 0.9), lvl: sp < 0.3 ? 1 : 0,
+          rows: whole ? null : [1 + Math.floor(rnd(slot, 5, 5, 1) * 4)] };
+      } else band = null;
+      render(S, S, 1, 1, seed, q, -1, 0.55);
+      band = null;
+      ctx.clearRect(nx, 0, S.w - nx, S.h);
+      ctx.fillStyle = "#88ACD6";
+      const built = Math.min(LOGO_CELLS.length, Math.floor(v / 80) + 1);
+      for (let i = 0; i < built; i++) box(LOGO_CELLS[i][0] * 8, LOGO_CELLS[i][1] * 8, 6, 1);
+      // el septimo cuadrado (abajo a la derecha) nunca se asienta: queda en su lugar, titilando
+      if (built === LOGO_CELLS.length) {
+        const k = Math.floor(v / 150);
+        box(24, 16, 6, 0.2 + 0.65 * rnd(k, 9, 2, 7) * (rnd(k, 1, 6, 4) < 0.18 ? 0 : 1));
+      }
+      // los dos sueltos del logo, cada uno en su lugar, titilando mas suave
+      box(34, 3, 4, 0.35 + 0.25 * rnd(Math.floor(v / 220), 1, 2, 3));
+      box(39, 17, 3, 0.2 + 0.25 * rnd(Math.floor(v / 220), 4, 5, 6));
+      ctx.globalAlpha = 1;
+      tick++;
+      await frame();
+    }
+    ctx.globalAlpha = 1;
+    // con la pantalla limpia el titulo ya no se ve: se espera sin dibujar
+    while (cleanAt) await wait(80);
+  }
   async function run() {
     let idx = 0, dir = 1, path = [], stalls = new Set(), lastStall = "", n = 0;
     let sinceBrand = 0, brandAt = -1;   // cada tantas pasadas, "resuelven" se forma del todo
@@ -704,6 +830,21 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
       tail.classList.remove("pre");
       if (tail.style.visibility !== "hidden") tail.style.visibility = "hidden";
       if (canvas.parentNode !== roll) roll.appendChild(canvas);
+      if (wantHold()) {
+        reClean(roll);
+        tear = null; front = null;
+        await land(roll, tail);
+        held = true;
+        await logoHold(roll, tail);
+        held = false;
+        // al soltarla se rompe de nuevo y sigue girando
+        const S0 = sample(roll, tail, HERO_TAILS[0]);
+        render(S0, S0, 0.5, 0, Math.random() * 1000, n++, 0, 0.3);
+        await wait(60);
+        render(S0, S0, 0.5, 0, Math.random() * 1000, n++, 1, 0.45);
+        await wait(50);
+        continue;
+      }
       if (idx >= path.length) {
         // pasada nueva, en el otro sentido: se sortea por cuales pasa y en cuales se traba
         const sorted = HERO_TAILS.slice().sort((x, y) => dir * (widthOf(tail, x) - widthOf(tail, y)));

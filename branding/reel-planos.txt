@@ -1,23 +1,35 @@
-assets/videos/bg.mp4|6.0|2.4||
-assets/videos/villamoises.mp4|28.2|1.8||
-assets/videos/video09.mp4|0.6|2.5||
-[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1617.4|2.4||
-assets/videos/video17.mp4|47.5|2.8|crop=1920:822:0:128|
-assets/videos/coolerkid.mp4|2.0|1.6||
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|86.625|2.4167|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|89.0417|1.5|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|90.5417|0.8333|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|91.375|0.5|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|91.875|3.4|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|96.05|2.0|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|108.5|2.2|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|118.46|0.75|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|124.72|1.45|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|130.92|1.45|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
+[DOBLEVE Renders]/DOBLEVE.mp4|150.2|2.2||
 [DOBLEVE Renders]/DOBLEVE.mp4|169.2|3.25||
 [DOBLEVE Renders]/DOBLEVE.mp4|172.46|1.2||
-assets/videos/video10.mp4|2.2|1.8||
-assets/videos/kodex1.mp4|20.0|1.8||
-assets/videos/video19.mp4|15.95|1.2||
-assets/videos/bektar.mp4|40.4|1.8||
-assets/videos/bektar.mp4|45.0|2.0||
-[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1283.62|3.4|crop=1184:664:48:28|
-assets/videos/coolerkid.mp4|4.2|1.2||
-assets/videos/coolerkid.mp4|5.65|1.6||
 [Manual Renders]/Version 2026.mp4|65.6|1.7||
 [Manual Renders]/Version 2026.mp4|68.2|1.7||
 [Manual Renders]/Version 2026.mp4|73.2|3.0||L
-assets/videos/hibrido.mp4|1.0|2.0||
+assets/videos/video17.mp4|47.5|2.8|crop=1920:822:0:128|
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1287.4|2.4||
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1296.6|3.2||
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1614.7|2.0||
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1617.5|2.0||
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1624.7|2.0|crop=1184:664:48:28|
+[Capitulos]/STRANDED - Part Three - Picture Lock.mp4|1627.3|1.7|crop=1184:664:48:28|
+assets/videos/villamoises.mp4|28.2|1.8||
 assets/videos/villamoises.mp4|90.0|2.0||
-[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|250.0|2.0|colorlevels=rimin=0.06:gimin=0.07:bimin=0.09:rimax=0.26:gimax=0.28:bimax=0.32|
 assets/videos/villamoises.mp4|138.0|2.0||
+assets/videos/coolerkid.mp4|2.0|1.6||
+assets/videos/coolerkid.mp4|4.2|1.2||
+assets/videos/coolerkid.mp4|5.65|1.6||
+assets/videos/kodex1.mp4|20.0|1.8||
+archivo/_privado/reel-fuentes/fx_triptych.mp4|0|3.0||
+assets/videos/video19.mp4|15.95|1.2||
+assets/videos/video10.mp4|2.2|1.8||
+assets/videos/video09.mp4|0.6|2.5||
+assets/videos/hibrido.mp4|1.0|2.0||
