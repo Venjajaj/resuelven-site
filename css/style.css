@@ -1216,3 +1216,6 @@ button {
   font-weight:600;
 }
 .skip:focus { left:8px; }
+
+.hero__now.nolink { cursor:default; }
+.hero__now.nolink:hover .hero__now-title { color:inherit; }

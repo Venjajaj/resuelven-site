@@ -88,7 +88,7 @@ Cifra solo lo nuevo, borra lo que ya no se usa e imprime el link para mandar. Lo
 
 ## Hero
 
-El fondo del hero es un reel de unos 44 segundos sin sonido y con grano, armado con primeros planos y detalles de los trabajos públicos (los planos generales delatan la IA, por eso no van): `assets/videos/reel.mp4` (1080p) y `reel-540.mp4` (celular, lo elige el navegador por el `media` del `<source>`). Abre con la mano y la máquina a punto de tocarse. **No lleva trabajos privados ni retirados de la galería.**
+El fondo del hero es un reel de unos 47 segundos (23 planos desde el 29 nov 2026) sin sonido y con grano, armado con primeros planos y detalles de los trabajos (los planos generales delatan la IA, por eso casi no van; la excepción pedida por él es el plano general de DOBLEVÉ donde la gente lo corre y entra al edificio): `assets/videos/reel.mp4` (1080p) y `reel-540.mp4` (celular, lo elige el navegador por el `media` del `<source>`). Abre con la mano y la máquina a punto de tocarse. **No lleva trabajos privados ni retirados de la galería.** **El 29 nov 2026 pidió sumar planos de DOBLEVÉ (`Renders/DOBLEVE.mp4`), de STRANDED (de `Documents/Claude Code/Capitulos/`, nunca de `STRANDED/POST` que es baja calidad; **solo de la Part Three, en los minutos que indicó él, 21:23 el salto del barranco y 26:59 la cabra de tres ojos**; los que elegí yo de las partes uno y dos los rechazó: "justo de esas partes no") y del Genghis nuevo; esos planos no tienen pieza en la galería; DOBLEVÉ y Stranded igual muestran su nombre en "En pantalla" (en `SHOTS` van como `"=Nombre"`, sin link), pedido suyo.** El Genghis nuevo (bajado del YouTube de Authors First, corte hasta 5:31 antes de los títulos blancos) es muy oscuro: su plano en el reel lleva los niveles estirados (`colorlevels` en `branding/reel-planos.txt`), la pieza de la galería va tal cual. **Los planos de la versión vieja de Genghis se sacaron del reel a pedido suyo** (quedan los dos de `bektar.mp4`). La versión anterior del video quedó en git y en `archivo/_privado/genghis-version-anterior.mp4`. La portada de la tarjeta es `genghis_poster.jpg`: el padre con el recién nacido a la luz del fuego, minuto 7:09 del mismo video, sin tocar el color (es de la escena del nacimiento, después de los títulos, que no entra en los 5:31 subidos). Antes probé una portada de la batalla con los niveles estirados y la rechazó ("está horrible, tiene como una aureola"). **El archivo nuevo tiene un viñeteado fuerte y casi no pasa de un tercio del brillo; cualquier cuadro que se aclare muestra esa aureola. No sacar portadas de ahí aclarándolas.** Las portadas viejas no se borran ("no borres de nuestro archivo"). Genghis va segunda en la grilla, antes de Cooler Kid.
 
 El reel arranca directo, sin transición (se probó una de píxeles y se sacó). No hay fundidos al hacer scroll.
 
@@ -100,7 +100,7 @@ El título del hero es una sola palabra: "re" queda fijo y cambia el resto (resu
 ffmpeg -i assets/videos/reel.mp4 -vf "select='gt(scene,0.25)',showinfo" -an -f null - 2>&1 | grep -o "pts_time:[0-9.]*"
 ```
 
-Ese comando no detectó el último corte (42,375), que salió de `branding/reel-planos.txt`. Los planos de `bg.mp4` e `hibrido.mp4` no están en la galería y no muestran nombre.
+Desde el 29 nov 2026 los tiempos se calculan sumando los cuadros de cada plano al armar el reel, no con ese comando. Los planos de `bg.mp4` e `hibrido.mp4` no están en la galería y no muestran nombre.
 
 ## Diseño
 
@@ -140,5 +140,5 @@ Se guarda en `sessionStorage` apenas entra, viaja en todos los eventos y además
 ## Pendientes conocidos
 
 - **SEO**: hechos en agosto 2026 la meta description por idioma, Open Graph y Twitter card completos (con `card.jpg` propia de 1200x630), canonical, hreflang, `sitemap.xml`, `robots.txt`, las fichas de la galería servidas en el HTML, los **datos estructurados** (un `@graph` de JSON-LD en el `<head>` de `index.html` con Organization, WebSite, WebPage y un ItemList de los 15 trabajos) y el **alt text real** de la galería, escrito mirando cada miniatura en vez de repetir el título. Queda pendiente **la línea de decisión por caso**, que diga en cada ficha qué se filmó y qué se generó. Esa línea la tiene que aportar el dueño, no se puede inferir del repo.
-- `prologue.mp4` pesa 75 MB, por encima de los 50 MB que GitHub recomienda por archivo. Funciona, pero se puede bajar más.
+- `prologue.mp4` pesa 50 MB desde el 29 nov 2026 (el Genghis nuevo), en el límite de lo que GitHub recomienda por archivo.
 - **Banner de consentimiento**: GA4 y Clarity usan cookies no esenciales, así que hace falta uno para los visitantes europeos. No está puesto. Mientras los IDs de `analytics.js` estén vacíos no se envía nada y el tema no corre.

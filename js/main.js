@@ -375,17 +375,16 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   const now = document.getElementById("heroNow");
   const nowTitle = document.getElementById("heroNowTitle");
   if (!video || !cue) return;
-  const END = 44.375;
-  // [segundo en que arranca el plano, pieza]; "" es un plano que no esta en la galeria
+  const END = 47.417;
+  // [segundo en que arranca el plano, pieza]; "" es un plano que no esta en la galeria y no
+  // muestra nombre; "=Nombre" es un trabajo que no esta en la galeria pero si se nombra
   const SHOTS = [
-    [0, ""], [2.417, "villamoises"], [4.25, "prologue"], [6.25, "video09"], [8.75, "video17"],
-    [11.583, "prologue"], [12.708, "coolerkid-portfolio"], [14.333, "video10"], [16.125, "kodex1"],
-    [17.958, "prologue"], [20.083, "video19"], [21.292, "prologue"], [23.125, "prologue"],
-    [25.125, "coolerkid-portfolio"], [26.333, "coolerkid-portfolio"], [27.958, "drive.google"],
-    [29.667, "drive.google"], [31.375, "drive.google"], [34.375, "prologue"], [36.375, ""],
-    [38.375, "villamoises"], [40.375, "prologue"], [42.375, "villamoises"],
+    [0.0, ""], [2.417, "villamoises"], [4.25, "video09"], [6.75, "=Stranded"], [9.167, "video17"], [12.0, "coolerkid-portfolio"],
+    [13.625, "=DOBLEVÉ"], [16.875, "=DOBLEVÉ"], [18.083, "video10"], [19.875, "kodex1"], [21.708, "video19"], [22.917, "prologue"],
+    [24.75, "prologue"], [26.75, "=Stranded"], [30.167, "coolerkid-portfolio"], [31.375, "coolerkid-portfolio"], [33.0, "drive.google"], [34.708, "drive.google"],
+    [36.417, "drive.google"], [39.417, ""], [41.417, "villamoises"], [43.417, "prologue"], [45.417, "villamoises"],
   ];
-  const cardOf = (key) => key ? [...grid.querySelectorAll(".work")].find((c) => c.dataset.src.includes(key)) : null;
+  const cardOf = (key) => key && key[0] !== "=" ? [...grid.querySelectorAll(".work")].find((c) => c.dataset.src.includes(key)) : null;
   const shots = SHOTS.map(([start, key], i) => {
     const end = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : END;
     const seg = document.createElement("button");
@@ -395,15 +394,18 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
     seg.style.flexGrow = (end - start).toFixed(3);
     seg.innerHTML = "<i></i>";
     track.appendChild(seg);
-    return { start, end, card: cardOf(key), seg, fill: seg.firstChild };
+    return { start, end, card: cardOf(key), label: key[0] === "=" ? key.slice(1) : "", seg, fill: seg.firstChild };
   });
   let current = -1, hovered = -1;
-  const titleOf = (i) => shots[i]?.card?.querySelector(".work__title")?.textContent.trim() || "";
+  const titleOf = (i) => shots[i]?.card?.querySelector(".work__title")?.textContent.trim() || shots[i]?.label || "";
   function showTitle() {
     const t = titleOf(hovered >= 0 ? hovered : current);
     nowTitle.textContent = t;
+    // con nombre pero sin pieza en la galeria: se muestra y no se puede abrir
+    const open = !!shots[hovered >= 0 ? hovered : current]?.card;
     now.classList.toggle("empty", !t);
-    now.tabIndex = t ? 0 : -1;
+    now.classList.toggle("nolink", !!t && !open);
+    now.tabIndex = open ? 0 : -1;
   }
   shots.forEach((sh, i) => {
     sh.seg.addEventListener("pointerenter", () => { hovered = i; showTitle(); });
