@@ -19,7 +19,7 @@ const I18N = {
     hero_title: HERO_TITLE,
     hero_now: "On screen",
     skip: "Skip to work",
-    hero_sub: "We turn ideas, stories and visions into pieces ready for pitch, campaign or screen. We work as technical-creative allies to projects, agencies and production companies around the world.",
+    hero_sub: "We develop original IP and partner with agencies, production companies and projects worldwide as technical-creative allies.",
     work_kicker: "Work",
     work_more: "Show all projects",
     work_less: "Show less",
@@ -66,7 +66,7 @@ const I18N = {
     hero_title: HERO_TITLE,
     hero_now: "En pantalla",
     skip: "Ir a los trabajos",
-    hero_sub: "Convertimos ideas, historias y visiones en piezas listas para pitch, campaña o pantalla. Trabajamos como aliados técnico-creativos de proyectos, agencias y productoras alrededor del mundo.",
+    hero_sub: "Desarrollamos IP original y acompañamos a agencias, productoras y proyectos de todo el mundo como aliados técnico-creativos.",
     work_kicker: "Trabajos",
     work_more: "Ver todos los proyectos",
     work_less: "Ver menos",
@@ -908,9 +908,8 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   (async function intro() {
     try { await document.fonts.ready; } catch {}
     while (!document.body.classList.contains("ready")) await wait(80);
-    await morph(HERO_TAILS[0], { from: "", mode: 1, dur: 700 });
-    const roll = document.querySelector(".hero__roll"), tail = roll?.querySelector(".hero__tail");
-    if (roll && tail) await brandHold(roll, tail, 250, true);
+    // arranca ya girando: "resuelven" no se arma al cargar, para que solo aparezca cuando
+    // alguien frena el titulo (pedido del 30 nov 2026: "que no queme el resuelven")
     run();
   })();
 })();
