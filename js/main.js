@@ -375,16 +375,16 @@ if (studioVids.length && !matchMedia("(prefers-reduced-motion: reduce)").matches
   const now = document.getElementById("heroNow");
   const nowTitle = document.getElementById("heroNowTitle");
   if (!video || !cue) return;
-  const END = 68.417;
+  const END = 65.5;
   // [segundo en que arranca el plano, pieza]; "" es un plano que no esta en la galeria y no
   // muestra nombre; "=Nombre" es un trabajo que no esta en la galeria pero si se nombra
   const SHOTS = [
-    [0.0, "prologue"], [2.417, "prologue"], [3.917, "prologue"], [4.75, "prologue"], [5.25, "prologue"], [8.667, "prologue"],
-    [10.667, "prologue"], [12.875, "prologue"], [13.625, "prologue"], [15.083, "prologue"], [16.542, "=DOBLEVÉ"], [18.75, "=DOBLEVÉ"],
-    [22.0, "=DOBLEVÉ"], [23.208, "drive.google"], [24.917, "drive.google"], [26.625, "drive.google"], [29.625, "video17"], [32.458, "=Stranded"],
-    [34.875, "=Stranded"], [38.083, "=Stranded"], [40.083, "=Stranded"], [42.083, "=Stranded"], [44.083, "=Stranded"], [45.792, "villamoises"],
-    [47.625, "villamoises"], [49.625, "villamoises"], [51.625, "coolerkid-portfolio"], [53.25, "coolerkid-portfolio"], [54.458, "coolerkid-portfolio"], [56.083, "kodex1"],
-    [57.917, "fuerzas-extranas"], [60.917, "video19"], [62.125, "video10"], [63.917, "video09"], [66.417, ""],
+    [0, "prologue"], [2.417, "prologue"], [3.917, "prologue"], [4.75, "prologue"], [5.25, "prologue"], [8.667, "prologue"],
+    [10.667, "prologue"], [12.875, "prologue"], [13.625, "=DOBLEVÉ"], [15.833, "=DOBLEVÉ"], [19.083, "=DOBLEVÉ"], [20.292, "drive.google"],
+    [22.0, "drive.google"], [23.708, "drive.google"], [26.708, "video17"], [29.542, "=Stranded"], [31.958, "=Stranded"], [35.167, "=Stranded"],
+    [37.167, "=Stranded"], [39.167, "=Stranded"], [41.167, "=Stranded"], [42.875, "villamoises"], [44.708, "villamoises"], [46.708, "villamoises"],
+    [48.708, "coolerkid-portfolio"], [50.333, "coolerkid-portfolio"], [51.542, "coolerkid-portfolio"], [53.167, "kodex1"], [55.0, "fuerzas-extranas"], [58.0, "video19"],
+    [59.208, "video10"], [61.0, "video09"], [63.5, ""],
   ];
   const cardOf = (key) => key && key[0] !== "=" ? [...grid.querySelectorAll(".work")].find((c) => c.dataset.src.includes(key)) : null;
   const shots = SHOTS.map(([start, key], i) => {

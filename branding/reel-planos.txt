@@ -6,8 +6,6 @@
 [Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|96.05|2.0|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
 [Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|108.5|2.2|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
 [Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|118.46|0.75|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
-[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|124.72|1.45|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
-[Genghis nuevo]/Genghis - Birth of an Empire SIN CENSURA (Authors First).mp4|130.92|1.45|format=gbrp,lutrgb=r='clip(val*3.0,0,255)':g='clip(val*3.0,0,255)':b='clip(val*3.0,0,255)'|
 [DOBLEVE Renders]/DOBLEVE.mp4|150.2|2.2||
 [DOBLEVE Renders]/DOBLEVE.mp4|169.2|3.25||
 [DOBLEVE Renders]/DOBLEVE.mp4|172.46|1.2||
